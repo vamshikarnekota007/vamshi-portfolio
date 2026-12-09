@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #0B0B0D;
+  --color-surface: #121216;
+  --color-panel: #17171C;
+  --color-ivory: #EAE8E2;
+  --color-cream: #F6F4EE;
+  --color-muted: #9E9B93;
+  --color-editorial-yellow: #F4C940;
+  --color-editorial-red: #E04F3E;
+  --color-editorial-blue: #4C8BF5;
+
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #0B0B0D;
+    color: #EAE8E2;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background-color: #F4C940;
+    color: #0B0B0D;
+  }
+
+  :focus-visible {
+    outline: 2px solid #F4C940;
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+}
+
+/* Outlined expressive display typography */
+.display-stroke {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(234, 232, 226, 0.56);
+}
+
+@media (min-width: 768px) {
+  .display-stroke {
+    -webkit-text-stroke: 1.75px rgba(234, 232, 226, 0.56);
+  }
+}
+
+/* Film grain texture for documentary depth */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* Subtle editorial registration grid */
+.editorial-grid {
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(234, 232, 226, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(234, 232, 226, 0.03) 1px, transparent 1px);
+}
+
+/* Flashlight mask driven purely by CSS custom properties (no React re-renders) */
+.flashlight-masked {
+  -webkit-mask-image: radial-gradient(
+    circle var(--fl-radius, 250px) at var(--fl-x, 50%) var(--fl-y, 50%),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.88) 38%,
+    rgba(0, 0, 0, 0.25) 68%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--fl-radius, 250px) at var(--fl-x, 50%) var(--fl-y, 50%),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.88) 38%,
+    rgba(0, 0, 0, 0.25) 68%,
+    transparent 100%
+  );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.flashlight-ambient-glow {
+  background: radial-gradient(
+    circle var(--fl-radius, 250px) at var(--fl-x, 50%) var(--fl-y, 50%),
+    rgba(244, 201, 64, 0.14) 0%,
+    rgba(234, 232, 226, 0.06) 42%,
+    transparent 74%
+  );
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0B0D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2A2A32;
+  border-radius: 9999px;
+  border: 2px solid #0B0B0D;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #F4C940;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
