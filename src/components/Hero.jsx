@@ -311,7 +311,7 @@ export default function Hero() {
           }`}
         >
           <span className="border border-[#F4C940] bg-[#0B0B0D] px-2.5 py-1 text-[#F4C940]">
-            [NOTE 01] END-TO-END ARCHITECT: MARKETMIND AI
+            [NOTE 01] MARKETMIND AI: WAC &amp; 6% ALERT ENGINE
           </span>
           <span className="border border-[#4C8BF5] bg-[#0B0B0D] px-2.5 py-1 text-[#EAE8E2]">
             [NOTE 02] JAVA · SPRING BOOT · REACT · MONGODB

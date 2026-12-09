@@ -22,6 +22,17 @@ export default function Navbar({ activeSection }) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  const handleMobileNavClick = (e, id) => {
+    e.preventDefault();
+    setMobileOpen(false);
+    const target = document.getElementById(id);
+    if (target) {
+      setTimeout(() => {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+  };
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
@@ -129,7 +140,7 @@ export default function Navbar({ activeSection }) {
                   <a
                     key={link.id}
                     href={`#${link.id}`}
-                    onClick={() => setMobileOpen(false)}
+                    onClick={(e) => handleMobileNavClick(e, link.id)}
                     className={`flex items-center justify-between border-b border-[#EAE8E2]/10 py-3.5 font-mono text-xs tracking-[0.16em] uppercase transition-colors ${
                       isActive ? 'text-[#F4C940]' : 'text-[#EAE8E2]/85 hover:text-[#F4C940]'
                     }`}

@@ -39,7 +39,20 @@ export default function App() {
     );
 
     elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+
+    const handleScrollBottom = () => {
+      const nearBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80;
+      if (nearBottom) {
+        setActiveSection('contact');
+      }
+    };
+    window.addEventListener('scroll', handleScrollBottom, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', handleScrollBottom);
+    };
   }, []);
 
   return (

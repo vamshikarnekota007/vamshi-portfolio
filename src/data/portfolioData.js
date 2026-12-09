@@ -19,11 +19,11 @@ export const PERSONAL_INFO = {
   lastName: 'KARNEKOTA',
   displayName: 'Vamshi Karnekota',
   initials: 'VK',
-  roles: ['Full Stack Developer', 'Java Developer', 'Software Engineer'],
+  roles: ['Aspiring Full Stack Developer', 'Java Developer', 'Software Engineer'],
   heroIntro:
-    'Computer Science Engineering graduate passionate about building scalable web applications, intelligent platforms, and practical software solutions.',
+    'B.Tech Computer Science and Engineering graduate and aspiring Full Stack Developer passionate about building scalable web applications, intelligent platforms, and practical software solutions.',
   aboutSummary:
-    'Computer Science Engineering graduate with a solid foundation in Java, SQL, and full-stack web development using React.js, Node.js, Express.js, and MongoDB. Built MarketMind AI, a full-stack agricultural market management and commodity price intelligence platform. Strong problem-solving ability, adaptable, and a quick learner.',
+    'B.Tech Computer Science and Engineering graduate and aspiring Full Stack Developer with a solid foundation in Java, Spring Boot, SQL, and full-stack web development using React.js, Node.js, Express.js, and MongoDB. Built MarketMind AI, a smart commodity price intelligence and ERP platform for retailers and shopkeepers. Strong problem-solving ability, adaptable, and a quick learner.',
   location: 'Hyderabad, India',
   phone: '+91 6281377531',
   phoneHref: 'tel:+916281377531',
@@ -36,11 +36,11 @@ export const PERSONAL_INFO = {
 };
 
 export const NAV_LINKS = [
-  { id: 'project', label: 'Case Study' },
+  { id: 'project', label: 'Projects' },
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
-  { id: 'credentials', label: 'Credentials' },
-  { id: 'contact', label: 'Collaborate' },
+  { id: 'credentials', label: 'Education' },
+  { id: 'contact', label: 'Contact' },
 ];
 
 export const ABOUT_CHAPTERS = [
@@ -85,9 +85,10 @@ export const SKILL_GROUPS = [
     id: 'backend',
     code: 'SYS.03',
     title: 'Backend & Security',
-    role: 'RESTful API design, stateless auth, validation, and scheduled jobs.',
+    role: 'Spring Boot & Node.js RESTful APIs, stateless auth, validation, and scheduled jobs.',
     accent: 'red',
     skills: [
+      'Spring Boot',
       'Node.js',
       'Express.js',
       'REST APIs',
@@ -126,17 +127,47 @@ export const SKILL_GROUPS = [
 export const FEATURED_PROJECT = {
   index: 'CASE STUDY 01',
   title: 'MarketMind AI',
-  subtitle: 'Smart Commodity Price Intelligence & Mandi ERP',
+  subtitle: 'Smart Commodity Price Intelligence & ERP Platform',
   role: 'Full-Stack Developer — independently designed and built the end-to-end application across backend services, RESTful APIs, database modeling, and frontend UI.',
   technologies: ['Java', 'Spring Boot', 'React.js', 'MongoDB', 'REST APIs'],
   description:
-    'An agricultural market management and commodity price intelligence platform designed for agricultural shop owners and mandi traders.',
+    'MarketMind AI is a smart commodity price intelligence and ERP platform developed for retailers and shopkeepers to manage fluctuating commodity prices such as rice, dal, and wheat.',
   problem:
-    'Agricultural shop owners and mandi traders needed a centralized digital platform to manage inventory operations, monitor commodity stock availability, and analyze historical market pricing trends.',
+    'Retailers, shopkeepers, and agricultural traders lacked a unified ERP system to handle fluctuating commodity prices for staples such as rice, dal, and wheat—making multi-batch inventory valuation and timely price-increase decisions difficult.',
   solution:
-    'Independently designed and developed modular Java and Spring Boot backend components connected via RESTful APIs to a responsive React.js UI and structured MongoDB collections—delivering unified stock tracking and historical price trend analysis.',
+    'Independently designed and developed modular Java and Spring Boot backend components connected via RESTful APIs to a responsive React.js UI and structured MongoDB collections—powering a Weighted Average Costing (WAC) engine, multi-batch inventory cost calculation, and automated commodity price alerts.',
   finalOutput:
-    'Delivered a modular, maintainable, and scalable full-stack agricultural market management platform that helps shop owners and traders make informed purchasing, inventory, and selling decisions.',
+    'Delivered a modular, maintainable full-stack ERP and commodity price intelligence platform that helps retailers and shopkeepers track batch inventory costs accurately and respond proactively to 6% commodity price increases.',
+  keyFeatures: [
+    {
+      code: 'F-01',
+      title: 'Weighted Average Costing (WAC) Engine',
+      detail:
+        'Calculates weighted average unit costs automatically as new commodity stock arrives at changing market prices.',
+      accent: 'yellow',
+    },
+    {
+      code: 'F-02',
+      title: 'Multi-Batch Inventory Cost Calculation',
+      detail:
+        'Tracks stock quantities and purchase rates across multiple inventory batches for staples including rice, dal, and wheat.',
+      accent: 'blue',
+    },
+    {
+      code: 'F-03',
+      title: 'Commodity Price Alerts',
+      detail:
+        'Monitors fluctuating commodity prices in real time and surfaces actionable market alerts for retailers and shopkeepers.',
+      accent: 'red',
+    },
+    {
+      code: 'F-04',
+      title: '6% Threshold Price Notifications',
+      detail:
+        'Triggers automated price increase notifications whenever commodity prices rise by 6% or more over baseline rates.',
+      accent: 'yellow',
+    },
+  ],
   /**
    * Verified repository or live deployment URLs for MarketMind AI are not listed
    * in the supplied resume; keep null until provided so zero URLs are fabricated.
@@ -148,71 +179,71 @@ export const FEATURED_PROJECT = {
       id: 'ui',
       step: '01',
       title: 'React.js Frontend UI',
-      summary: 'Displays real-time inventory status, commodity availability, stock quantities, and pricing details.',
-      annotation: 'Seamless API response handling for mandi traders & shop owners.',
+      summary: 'Displays real-time inventory status, multi-batch stock quantities, WAC valuations, and commodity price alerts.',
+      annotation: 'Built for retailers & shopkeepers tracking rice, dal, and wheat.',
       accent: 'yellow',
     },
     {
       id: 'api',
       step: '02',
       title: 'Java & Spring Boot REST APIs',
-      summary: 'Modular backend components implementing business logic, inventory operations, and commodity management.',
-      annotation: 'Structured REST endpoints driving pricing & stock workflows.',
+      summary: 'Modular backend services driving inventory operations, batch updates, and commodity pricing workflows.',
+      annotation: 'Structured REST endpoints connecting UI and costing logic.',
       accent: 'blue',
     },
     {
       id: 'intelligence',
       step: '03',
-      title: 'Inventory & Price Intelligence',
-      summary: 'Tracks stock availability, updates, quantities, and price variations alongside historical price analysis.',
-      annotation: 'Identifies market trends to estimate future price movements.',
+      title: 'WAC & 6% Alert Engine',
+      summary: 'Runs Weighted Average Costing across batches and triggers commodity price alerts at a 6% increase threshold.',
+      annotation: 'Monitors price movements & multi-batch cost shifts.',
       accent: 'red',
     },
     {
       id: 'db',
       step: '04',
       title: 'MongoDB Collections',
-      summary: 'Document data models for commodity records, inventory transactions, pricing history, and market data.',
-      annotation: 'Efficient storage & retrieval across transaction & pricing records.',
+      summary: 'Document data models for commodity records, multi-batch inventory transactions, and pricing history.',
+      annotation: 'Efficient storage & retrieval across batches and market rates.',
       accent: 'yellow',
     },
   ],
   contributions: [
     {
       step: '01',
-      title: 'End-to-End Ownership',
+      title: 'Weighted Average Costing (WAC) Engine',
       detail:
-        'Independently designed and built the complete application across backend services, RESTful APIs, database modeling, and frontend UI.',
+        'Implemented a Weighted Average Costing engine to compute accurate unit costs as commodity batches are replenished at varying prices.',
     },
     {
       step: '02',
-      title: 'Modular Java & Spring Boot Backend',
+      title: 'Multi-Batch Inventory Cost Calculation',
       detail:
-        'Developed modular backend components to implement business logic, inventory operations, commodity management, and pricing workflows.',
+        'Built multi-batch inventory cost calculation logic to manage stock quantities and batch-level valuations for rice, dal, and wheat.',
     },
     {
       step: '03',
-      title: 'Responsive React.js Interface',
+      title: '6% Threshold Price Increase Alerts',
       detail:
-        'Built a responsive React.js interface displaying real-time inventory status, commodity availability, stock quantities, and pricing details.',
+        'Developed commodity price alerts and automated price increase notifications triggered when market prices cross a 6% threshold.',
     },
     {
       step: '04',
-      title: 'MongoDB Data Modeling',
+      title: 'Modular Java & Spring Boot Backend',
       detail:
-        'Designed MongoDB collections and data models to store and retrieve commodity records, inventory transactions, pricing history, and market data.',
+        'Developed modular backend components and RESTful APIs implementing ERP business logic, inventory operations, and pricing workflows.',
     },
     {
       step: '05',
-      title: 'Inventory & Historical Price Analysis',
+      title: 'Responsive React.js Interface',
       detail:
-        'Implemented stock tracking and historical price analysis to identify market trends and estimate future price movements.',
+        'Built a responsive React.js interface displaying real-time inventory status, commodity availability, batch costs, and price alert feeds.',
     },
     {
       step: '06',
-      title: 'Scalable Platform Delivery',
+      title: 'MongoDB Data Modeling',
       detail:
-        'Delivered a maintainable full-stack platform enabling agricultural shop owners and traders to make informed purchasing and selling decisions.',
+        'Designed MongoDB collections and data models to store and retrieve commodity records, inventory transactions, and pricing history.',
     },
   ],
 };

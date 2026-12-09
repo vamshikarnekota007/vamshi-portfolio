@@ -30,17 +30,17 @@ const ACCENT_STYLES = {
 const COLLECTIONS = [
   {
     name: 'commodities',
-    purpose: 'Core commodity catalog, unit classifications, and current availability flags.',
+    purpose: 'Core commodity catalog (rice, dal, wheat), unit classifications, and current availability flags.',
     fields: ['_id', 'name', 'category', 'unit', 'stockStatus'],
   },
   {
     name: 'inventory_transactions',
-    purpose: 'Stock quantity adjustments, incoming batches, and shop-level inventory movements.',
+    purpose: 'Multi-batch inventory inflows, quantity adjustments, and batch-level cost calculation records.',
     fields: ['_id', 'commodityId', 'quantityChange', 'recordedAt'],
   },
   {
     name: 'pricing_history',
-    purpose: 'Historical commodity rates used to detect trends and estimate price movements.',
+    purpose: 'Historical commodity rates powering Weighted Average Costing (WAC) and 6% price increase alerts.',
     fields: ['_id', 'commodityId', 'pricePerUnit', 'observedDate'],
   },
 ];
@@ -199,6 +199,9 @@ export default function FeaturedProject() {
               <p className="mt-3 font-display text-xl text-[#EAE8E2]/90 sm:text-2xl">
                 {FEATURED_PROJECT.subtitle}
               </p>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#9E9B93] sm:text-base">
+                {FEATURED_PROJECT.description}
+              </p>
             </div>
 
             <div className="flex flex-wrap gap-2 lg:col-span-4 lg:justify-end">
@@ -215,7 +218,7 @@ export default function FeaturedProject() {
         </div>
 
         {/* Editorial Problem / Solution Split */}
-        <div className="mb-14 grid gap-8 border-y border-[#EAE8E2]/14 py-10 lg:grid-cols-12">
+        <div className="mb-12 grid gap-8 border-y border-[#EAE8E2]/14 py-10 lg:grid-cols-12">
           <div className="lg:col-span-5 lg:border-r lg:border-[#EAE8E2]/14 lg:pr-8">
             <span className="inline-block bg-[#E04F3E] px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.18em] text-[#F6F4EE] uppercase">
               01 // THE PROBLEM
@@ -235,6 +238,39 @@ export default function FeaturedProject() {
             <p className="mt-4 border-l-2 border-[#4C8BF5] pl-4 font-mono text-xs leading-relaxed text-[#9E9B93]">
               {FEATURED_PROJECT.role}
             </p>
+          </div>
+        </div>
+
+        {/* Core Implemented Features */}
+        <div className="mb-14">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-2 font-mono text-xs tracking-[0.18em] uppercase">
+            <span className="font-semibold text-[#EAE8E2]">Core Implemented Features</span>
+            <span className="text-[#9E9B93]">RICE · DAL · WHEAT · WAC &amp; 6% ALERTS</span>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {FEATURED_PROJECT.keyFeatures.map((feat) => {
+              const accent = ACCENT_STYLES[feat.accent] ?? ACCENT_STYLES.yellow;
+              return (
+                <article
+                  key={feat.code}
+                  className="flex flex-col justify-between border border-[#EAE8E2]/16 bg-[#121216] p-5 transition-colors hover:border-[#F4C940]/60"
+                >
+                  <div>
+                    <span
+                      className={`inline-block px-2 py-0.5 font-mono text-[10px] font-bold ${accent.badge}`}
+                    >
+                      {feat.code}
+                    </span>
+                    <h3 className="mt-3 font-display text-base font-bold text-[#F6F4EE]">
+                      {feat.title}
+                    </h3>
+                    <p className="mt-2 text-xs leading-relaxed text-[#9E9B93]">
+                      {feat.detail}
+                    </p>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
 

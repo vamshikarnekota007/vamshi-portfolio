@@ -474,7 +474,7 @@ export default function CollaborateSection() {
 
           {/* Glossy Jet-Black Pill Button positioned up-right where the strings attach */}
           <div
-            className="collab-button-anchor absolute top-[18%] left-[42%] z-20 sm:top-[19%] sm:left-[44%]"
+            className="collab-button-anchor absolute top-[18%] left-[32%] z-20 sm:top-[19%] sm:left-[44%]"
             style={{ perspective: 900 }}
           >
             <motion.button
@@ -492,7 +492,7 @@ export default function CollaborateSection() {
               }}
               whileTap={{ scale: 0.97, y: 0 }}
               transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-              className="group relative inline-flex cursor-pointer items-center gap-2.5 overflow-hidden rounded-full border border-[#3A3A40] bg-[linear-gradient(180deg,#2A2A30_0%,#111114_48%,#070709_100%)] px-5 py-3 text-[11px] font-bold tracking-[0.14em] text-[#EAE8E2] uppercase shadow-[0_22px_44px_-14px_rgba(0,0,0,0.48),inset_0_1px_1px_rgba(255,255,255,0.28)] sm:px-8 sm:py-4 sm:text-sm md:px-10 md:py-5 md:text-base"
+              className="group relative inline-flex cursor-pointer items-center gap-2 overflow-hidden rounded-full border border-[#3A3A40] bg-[linear-gradient(180deg,#2A2A30_0%,#111114_48%,#070709_100%)] px-4 py-2.5 text-[10px] font-bold tracking-[0.12em] text-[#EAE8E2] uppercase shadow-[0_22px_44px_-14px_rgba(0,0,0,0.48),inset_0_1px_1px_rgba(255,255,255,0.28)] sm:gap-2.5 sm:px-8 sm:py-4 sm:text-sm sm:tracking-[0.14em] md:px-10 md:py-5 md:text-base"
             >
               {/* Dynamic Glossy Specular Light Sweep on Hover */}
               <motion.span
@@ -512,11 +512,15 @@ export default function CollaborateSection() {
               />
             </motion.button>
 
-            <p className="mt-3 pl-2 font-mono text-[10px] tracking-[0.16em] text-[#4D4B45] uppercase sm:text-[11px]">
+            <p className="mt-3 hidden pl-2 font-mono text-[10px] tracking-[0.16em] text-[#4D4B45] uppercase sm:block sm:text-[11px]">
               Click or tap to open direct contact card
             </p>
           </div>
         </div>
+
+        <p className="mt-2 text-center font-mono text-[10px] tracking-[0.16em] text-[#4D4B45] uppercase sm:hidden">
+          Click or tap to open direct contact card
+        </p>
 
         {/* Quiet Verified Contact Strip below the Artwork */}
         <div className="mt-10 grid gap-4 border-t border-[#111114]/16 pt-7 text-xs sm:grid-cols-2 lg:grid-cols-4">
